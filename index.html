@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UA PowerShell IDE</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+
+        .logo span {
+            color: #f0f6fc;
+        }
+
+        nav a {
+            color: #8b949e;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #58a6ff;
+        }
+
+        .nav-btn {
+            background: #238636;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #2ea043 !important;
+        }
+
+        .hero {
+            padding: 140px 40px 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #58a6ff, #bc8cff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #8b949e;
+            max-width: 680px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #238636;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #2ea043;
+        }
+
+        .btn-secondary {
+            background: #21262d;
+            color: #c9d1d9;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: 1px solid #30363d;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #30363d;
+        }
+
+        .features {
+            padding: 80px 40px;
+            background: #161b22;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 48px;
+            color: #f0f6fc;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 32px;
+            transition: border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #58a6ff;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #f0f6fc;
+        }
+
+        .feature-card p {
+            color: #8b949e;
+            font-size: 14px;
+        }
+
+        .shortcuts {
+            padding: 80px 40px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .shortcuts h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 48px;
+            color: #f0f6fc;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .shortcut-key {
+            color: #58a6ff;
+            font-family: 'Consolas', monospace;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .shortcut-desc {
+            color: #8b949e;
+            font-size: 15px;
+        }
+
+        .download {
+            padding: 80px 40px;
+            text-align: center;
+            background: #161b22;
+        }
+
+        .download h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: #f0f6fc;
+        }
+
+        .download p {
+            color: #8b949e;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .download-code {
+            display: inline-block;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px 32px;
+            text-align: left;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            color: #58a6ff;
+            line-height: 2;
+            margin-bottom: 32px;
+        }
+
+        footer {
+            padding: 32px 40px;
+            text-align: center;
+            color: #484f58;
+            font-size: 13px;
+            border-top: 1px solid #21262d;
+        }
+
+        footer a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 12px 20px; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .hero { padding: 120px 20px 60px; }
+            .features { padding: 60px 20px; }
+            .shortcuts { padding: 60px 20px; }
+            .download { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">UA <span>PowerShell IDE</span></div>
+        <div>
+            <a href="#features">Features</a>
+            <a href="#shortcuts">Shortcuts</a>
+            <a href="#download" class="nav-btn">Download</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>UA PowerShell IDE</h1>
+        <p>A lightweight, fast PowerShell editor with syntax highlighting, smart editing, and keyboard shortcuts.</p>
+        <div class="hero-buttons">
+            <a href="#download" class="btn-primary">Download</a>
+            <a href="https://github.com/ngkw-HUB-2/ngkw-PSIDE" target="_blank" class="btn-secondary">GitHub</a>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Syntax Highlighting</h3>
+                <p>Full PowerShell syntax highlighting for keywords, cmdlets, aliases, strings, comments, variables, and operators.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⌨️</div>
+                <h3>Smart Editing</h3>
+                <p>Auto-indentation, bracket pairing, multi-line tab support, and quick comment toggling with Ctrl+/.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Quick Find</h3>
+                <p>Press Ctrl+F to open the find dialog. Search through your script with instant match counting.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Hover Documentation</h3>
+                <p>Hover over any cmdlet, keyword, or operator to see its documentation and usage examples instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📂</div>
+                <h3>File Operations</h3>
+                <p>Create, open, save, and save as PowerShell scripts with full file management support.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>English Interface</h3>
+                <p>Clean English interface with all menus, tooltips, and documentation in English.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="shortcuts" id="shortcuts">
+        <h2>Keyboard Shortcuts</h2>
+        <div class="shortcut-item">
+            <span class="shortcut-key">F5</span>
+            <span class="shortcut-desc">Run entire script</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">F8</span>
+            <span class="shortcut-desc">Run selected code</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + N</span>
+            <span class="shortcut-desc">New file</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + O</span>
+            <span class="shortcut-desc">Open file</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + S</span>
+            <span class="shortcut-desc">Save file</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + Shift + S</span>
+            <span class="shortcut-desc">Save as</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + F</span>
+            <span class="shortcut-desc">Find</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + /</span>
+            <span class="shortcut-desc">Toggle comment</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + =</span>
+            <span class="shortcut-desc">Zoom in</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + -</span>
+            <span class="shortcut-desc">Zoom out</span>
+        </div>
+        <div class="shortcut-item">
+            <span class="shortcut-key">Ctrl + 0</span>
+            <span class="shortcut-desc">Reset zoom</span>
+        </div>
+    </section>
+
+    <section class="download" id="download">
+        <h2>Download</h2>
+        <p>Available for Windows. Clone and build from source:</p>
+        <div class="download-code">
+            git clone https://github.com/ngkw-HUB-2/ngkw-PSIDE.git<br>
+            cd ngkw-PSIDE<br>
+            npm install<br>
+            npm start
+        </div>
+        <div class="hero-buttons">
+            <a href="https://github.com/ngkw-HUB-2/ngkw-PSIDE" target="_blank" class="btn-primary">View on GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <a href="https://github.com/ngkw-HUB-2">ngkw-HUB-2</a>. Built with Electron. MIT License.</p>
+    </footer>
+
+</body>
+</html>
